@@ -1,8 +1,9 @@
-
 import 'dart:async';
 import 'dart:typed_data';
+
 import 'package:flutter/services.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+
 import '../controllers/map_controller_adapter.dart';
 import '../models/k_models.dart';
 
@@ -69,12 +70,12 @@ class MapboxMapControllerAdapter extends MapControllerAdapter {
   // --- Marcadores ---
   @override
   Future<void> addMarker(KMarker marker) async {
-    if (marker.icon != null) {
+    /* if (marker.icon != null) {
       await _controller.images.addImage(marker.id, marker.icon!);
-    }
+    }*/
     final options = PointAnnotationOptions(
-      geometry: marker.position.toMapboxPosition().toJson(),
-      image: marker.id,
+      geometry: marker.position.toMapboxPosition(),
+      image: marker.icon,
     );
     _pointManager.create(options);
     // Aquí no se actualiza el notifier porque Mapbox gestiona su propio estado.
@@ -105,7 +106,9 @@ class MapboxMapControllerAdapter extends MapControllerAdapter {
   @override
   void addPolyline(KPolyline polyline) {
     final options = PolylineAnnotationOptions(
-      geometry: polyline.points.map((p) => p.toMapboxPosition().toJson()).toList(),
+      geometry: LineString(
+          coordinates: polyline.points.map((p) => p.toPosition()).toList()),
+      //polyline.points.map((p) => p.toMapboxPosition()).toList(),
       lineColor: polyline.color,
       lineWidth: polyline.width,
     );
@@ -128,9 +131,10 @@ class MapboxMapControllerAdapter extends MapControllerAdapter {
   @override
   void addPolygon(KPolygon polygon) {
     final options = PolygonAnnotationOptions(
-      geometry: [polygon.points.map((p) => p.toMapboxPosition().toJson()).toList()],
+      geometry: Polygon(
+          coordinates: [polygon.points.map((p) => p.toPosition()).toList()]),
       fillColor: polygon.fillColor,
-      lineColor: polygon.strokeColor,
+      // lineColor: polygon.strokeColor,
     );
     _polygonManager.create(options);
   }
@@ -151,7 +155,7 @@ class MapboxMapControllerAdapter extends MapControllerAdapter {
   @override
   void addCircle(KCircle circle) {
     final options = CircleAnnotationOptions(
-      geometry: circle.center.toMapboxPosition().toJson(),
+      geometry: circle.center.toMapboxPosition(),
       circleRadius: circle.radius,
       circleColor: circle.fillColor,
       circleStrokeColor: circle.strokeColor,
@@ -176,7 +180,7 @@ class MapboxMapControllerAdapter extends MapControllerAdapter {
   @override
   void animateCameraTo(KLatLng target, double zoom) {
     _controller.flyTo(
-      CameraOptions(center: target.toMapboxPosition().toJson(), zoom: zoom),
+      CameraOptions(center: target.toMapboxPosition(), zoom: zoom),
       MapAnimationOptions(duration: 1000),
     );
   }

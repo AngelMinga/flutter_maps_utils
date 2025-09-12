@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as google;
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as mapbox;
@@ -22,7 +21,11 @@ class KLatLng {
   KLatLng(this.latitude, this.longitude);
 
   google.LatLng toGoogleLatLng() => google.LatLng(latitude, longitude);
-  mapbox.Position toMapboxPosition() => mapbox.Position(longitude, latitude);
+
+  /// Convierte un [LatLng] a un [mapbox.Position]
+  mapbox.Position toPosition() => mapbox.Position(longitude, latitude);
+
+  mapbox.Point toMapboxPosition() => mapbox.Point(coordinates: toPosition());
 }
 
 /// Representa los límites geográficos de un área.
@@ -40,7 +43,7 @@ class KLatLngBounds {
   mapbox.CoordinateBounds toMapboxCoordinateBounds() => mapbox.CoordinateBounds(
         southwest: southwest.toMapboxPosition(),
         northeast: northeast.toMapboxPosition(),
-      );
+    infiniteBounds: true,);
 }
 
 /// Representa la posición y zoom de la cámara.

@@ -85,7 +85,6 @@ class _MapExamplePageState extends State<MapExamplePage> {
       valueListenable: _mapController!.markersNotifiers,
       builder: (context, markers, child) {
         final allMarkers = markers.values
-            .expand((map) => map.values)
             .map(
               (kMarker) => google.Marker(
                 markerId: google.MarkerId(kMarker.id),
@@ -118,7 +117,7 @@ class _MapExamplePageState extends State<MapExamplePage> {
       onMapCreated: _onMapCreated,
       //resourceOptions: mapbox.ResourceOptions(accessToken: "YOUR_MAPBOX_ACCESS_TOKEN"), // Reemplazar
       cameraOptions: mapbox.CameraOptions(
-        center: _initialPosition.toMapboxPosition().toJson(),
+        center: _initialPosition.toMapboxPosition(),
         zoom: 11.0,
       ),
     );
