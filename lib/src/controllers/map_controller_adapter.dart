@@ -28,40 +28,40 @@ abstract class MapControllerAdapter {
   Stream<KLatLng> get onLongPress;
 
   // --- Gestión de Marcadores ---
-  void addMarker(KMarker marker);
+  Future<void> addMarker(KMarker marker);
 
-  void updateMarker(KMarker marker);
+  Future<void> updateMarker(KMarker marker);
 
-  void removeMarker(String markerId);
+  Future<void> removeMarker(String markerId);
 
-  void clearAllMarkers();
+  Future<void> clearAllMarkers();
 
   // --- Gestión de Polilíneas ---
-  void addPolyline(KPolyline polyline);
+  Future<void> addPolyline(KPolyline polyline);
 
-  void updatePolyline(KPolyline polyline);
+  Future<void> updatePolyline(KPolyline polyline);
 
-  void removePolyline(String polylineId);
+  Future<void> removePolyline(String polylineId);
 
-  void clearPolylines();
+  Future<void> clearPolylines();
 
   // --- Gestión de Polígonos ---
-  void addPolygon(KPolygon polygon);
+  Future<void> addPolygon(KPolygon polygon);
 
-  void updatePolygon(KPolygon polygon);
+  Future<void> updatePolygon(KPolygon polygon);
 
-  void removePolygon(String polygonId);
+  Future<void> removePolygon(String polygonId);
 
-  void clearPolygons();
+  Future<void> clearPolygons();
 
   // --- Gestión de Círculos ---
-  void addCircle(KCircle circle);
+  Future<void> addCircle(KCircle circle);
 
-  void updateCircle(KCircle circle);
+  Future<void> updateCircle(KCircle circle);
 
-  void removeCircle(String circleId);
+  Future<void> removeCircle(String circleId);
 
-  void clearCircles();
+  Future<void> clearCircles();
 
   // --- Control de Cámara ---
   void animateCameraTo(KLatLng target, double zoom);

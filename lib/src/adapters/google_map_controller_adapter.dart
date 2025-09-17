@@ -24,26 +24,26 @@ class GoogleMapControllerAdapter extends MapControllerAdapter {
 
   // --- Marcadores ---
   @override
-  void addMarker(KMarker marker) {
+  Future<void> addMarker(KMarker marker) async {
     final currentMarkers = markersNotifiers.value;
     currentMarkers[marker.id] = marker;
     markersNotifiers.value = Map.from(currentMarkers);
   }
 
   @override
-  void updateMarker(KMarker marker) {
+  Future<void> updateMarker(KMarker marker) async {
      addMarker(marker); // En Google Maps, añadir reemplaza
   }
 
   @override
-  void removeMarker(String markerId) {
+  Future<void> removeMarker(String markerId) async {
     final currentMarkers = markersNotifiers.value;
     currentMarkers.remove(markerId);
     markersNotifiers.value = Map.from(currentMarkers);
   }
 
   @override
-  void clearAllMarkers() {
+  Future<void> clearAllMarkers() async {
     /*final currentMarkers = markersNotifiers.value;
     for (var key in currentMarkers.keys) {
       currentMarkers[key]?.clear();
@@ -54,76 +54,76 @@ class GoogleMapControllerAdapter extends MapControllerAdapter {
 
   // --- Polilíneas ---
   @override
-  void addPolyline(KPolyline polyline) {
+  Future<void> addPolyline(KPolyline polyline) async {
     final current = polylinesNotifier.value;
     current[polyline.id] = polyline;
     polylinesNotifier.value = Map.from(current);
   }
 
   @override
-  void updatePolyline(KPolyline polyline) {
+  Future<void> updatePolyline(KPolyline polyline) async {
     addPolyline(polyline);
   }
 
   @override
-  void removePolyline(String polylineId) {
+  Future<void> removePolyline(String polylineId) async {
     final current = polylinesNotifier.value;
     current.remove(polylineId);
     polylinesNotifier.value = Map.from(current);
   }
 
   @override
-  void clearPolylines() {
+  Future<void> clearPolylines() async {
     polylinesNotifier.value = {};
   }
 
   // --- Polígonos ---
   @override
-  void addPolygon(KPolygon polygon) {
+  Future<void> addPolygon(KPolygon polygon) async {
     final current = polygonsNotifier.value;
     current[polygon.id] = polygon;
     polygonsNotifier.value = Map.from(current);
   }
 
   @override
-  void updatePolygon(KPolygon polygon) {
+  Future<void> updatePolygon(KPolygon polygon) async {
     addPolygon(polygon);
   }
 
   @override
-  void removePolygon(String polygonId) {
+  Future<void> removePolygon(String polygonId) async {
     final current = polygonsNotifier.value;
     current.remove(polygonId);
     polygonsNotifier.value = Map.from(current);
   }
 
   @override
-  void clearPolygons() {
+  Future<void> clearPolygons() async {
     polygonsNotifier.value = {};
   }
 
   // --- Círculos ---
   @override
-  void addCircle(KCircle circle) {
+  Future<void> addCircle(KCircle circle) async {
     final current = circlesNotifier.value;
     current[circle.id] = circle;
     circlesNotifier.value = Map.from(current);
   }
 
   @override
-  void updateCircle(KCircle circle) {
+  Future<void> updateCircle(KCircle circle) async {
     addCircle(circle);
   }
 
   @override
-  void removeCircle(String circleId) {
+  Future<void> removeCircle(String circleId) async {
     final current = circlesNotifier.value;
     current.remove(circleId);
     circlesNotifier.value = Map.from(current);
   }
 
   @override
-  void clearCircles() {
+  Future<void> clearCircles() async {
     circlesNotifier.value = {};
   }
 
